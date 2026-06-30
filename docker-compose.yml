@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: ./backend
+    container_name: agent-backend
+    ports:
+      - "8001:8000"
+    env_file:
+      - ./backend/.env
+    volumes:
+      - backend_data:/app/chroma_data
+      - workspace:/app/workspace
+      - db_data:/app/data
+      - ${HOME}/.cache/chroma/onnx_models:/root/.cache/chroma/onnx_models
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: agent-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend_data:
+  workspace:
+  db_data:
